@@ -20,6 +20,36 @@
       --radius-lg: 18px;
       --shadow-lg: 0 24px 80px rgba(0, 0, 0, 0.32);
       --shadow-md: 0 16px 44px rgba(0, 0, 0, 0.22);
+      --topbar-bg: rgba(11, 18, 32, 0.7);
+      --hero-bg: linear-gradient(135deg, rgba(17, 24, 39, 0.92) 0%, rgba(15, 23, 42, 0.86) 100%);
+      --body-bg: radial-gradient(circle at top left, rgba(85, 194, 255, 0.18), transparent 30%),
+                 radial-gradient(circle at top right, rgba(139, 92, 246, 0.16), transparent 28%),
+                 linear-gradient(180deg, #0b1220 0%, #0f172a 45%, #0b1220 100%);
+    }
+
+    body.light-mode {
+      --bg: #f8fafc;
+      --bg-soft: #f1f5f9;
+      --panel: rgba(255, 255, 255, 0.8);
+      --panel-solid: #ffffff;
+      --card: rgba(0, 0, 0, 0.03);
+      --card-strong: rgba(0, 0, 0, 0.05);
+      --line: rgba(0, 0, 0, 0.06);
+      --line-strong: rgba(0, 0, 0, 0.1);
+      --text: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --primary: #0284c7;
+      --primary-strong: #0369a1;
+      --secondary: #7c3aed;
+      --accent: #ea580c;
+      --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.08);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.06);
+      --topbar-bg: rgba(255, 255, 255, 0.8);
+      --hero-bg: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+      --body-bg: radial-gradient(circle at top left, rgba(2, 132, 199, 0.06), transparent 30%),
+                 radial-gradient(circle at top right, rgba(124, 58, 237, 0.05), transparent 28%),
+                 #f8fafc;
     }
 
     * { box-sizing: border-box; }
@@ -28,11 +58,9 @@
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
       color: var(--text);
-      background:
-        radial-gradient(circle at top left, rgba(85, 194, 255, 0.18), transparent 30%),
-        radial-gradient(circle at top right, rgba(139, 92, 246, 0.16), transparent 28%),
-        linear-gradient(180deg, #0b1220 0%, #0f172a 45%, #0b1220 100%);
+      background: var(--body-bg);
       line-height: 1.65;
+      transition: background 0.3s ease, color 0.3s ease;
     }
 
     a { color: inherit; text-decoration: none; }
@@ -48,8 +76,8 @@
       top: 0;
       z-index: 40;
       backdrop-filter: blur(20px);
-      background: rgba(11, 18, 32, 0.7);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--topbar-bg);
+      border-bottom: 1px solid var(--line);
     }
 
     .topbar-inner {
@@ -92,6 +120,7 @@
     .nav {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 10px;
     }
 
@@ -105,8 +134,33 @@
     }
 
     .nav a:hover {
-      background: rgba(255, 255, 255, 0.08);
-      color: white;
+      background: var(--card);
+      color: var(--text);
+    }
+
+    /* Theme Toggle Button */
+    .theme-toggle {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: 0.2s ease;
+      margin-left: 8px;
+    }
+
+    .theme-toggle:hover {
+      background: var(--card-strong);
+      transform: scale(1.05);
+    }
+
+    .theme-toggle svg {
+      width: 20px;
+      height: 20px;
     }
 
     .hero {
@@ -117,8 +171,8 @@
       position: relative;
       overflow: hidden;
       border-radius: var(--radius-xxl);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      background: linear-gradient(135deg, rgba(17, 24, 39, 0.92) 0%, rgba(15, 23, 42, 0.86) 100%);
+      border: 1px solid var(--line);
+      background: var(--hero-bg);
       box-shadow: var(--shadow-lg);
     }
 
@@ -164,7 +218,7 @@
       border-radius: 999px;
       border: 1px solid rgba(85, 194, 255, 0.28);
       background: rgba(85, 194, 255, 0.08);
-      color: #b8e9ff;
+      color: var(--primary);
       font-size: 13px;
       font-weight: 800;
       letter-spacing: 0.03em;
@@ -176,12 +230,14 @@
       font-size: clamp(38px, 6vw, 68px);
       line-height: 1.04;
       letter-spacing: -0.06em;
+      color: var(--text);
     }
 
     .headline {
       margin: 0;
       font-size: clamp(18px, 3vw, 24px);
-      color: #d7e6fb;
+      color: var(--text);
+      opacity: 0.9;
       font-weight: 700;
       letter-spacing: -0.03em;
     }
@@ -203,8 +259,8 @@
     .impact-card {
       padding: 18px;
       border-radius: 20px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--card);
+      border: 1px solid var(--line);
     }
 
     .impact-card strong {
@@ -213,7 +269,7 @@
       font-size: 28px;
       line-height: 1;
       letter-spacing: -0.05em;
-      color: white;
+      color: var(--text);
     }
 
     .impact-card span {
@@ -233,9 +289,9 @@
     .tag {
       padding: 10px 14px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #d9e7fa;
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--text);
       font-size: 14px;
       font-weight: 700;
     }
@@ -264,19 +320,19 @@
     .btn-primary {
       background: linear-gradient(135deg, var(--primary) 0%, var(--primary-strong) 100%);
       color: white;
-      box-shadow: 0 14px 30px rgba(23, 147, 209, 0.28);
+      box-shadow: 0 14px 30px rgba(2, 132, 199, 0.2);
     }
 
     .btn-primary:hover { transform: translateY(-1px); }
 
     .btn-secondary {
-      background: rgba(255, 255, 255, 0.06);
-      border-color: rgba(255, 255, 255, 0.12);
-      color: white;
+      background: var(--card);
+      border-color: var(--line);
+      color: var(--text);
     }
 
     .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.1);
+      background: var(--card-strong);
     }
 
     .hero-side {
@@ -292,28 +348,15 @@
     .project-card,
     .skill-card,
     .edu-card {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: var(--card);
+      border: 1px solid var(--line);
       border-radius: var(--radius-xl);
       box-shadow: var(--shadow-md);
+      transition: transform 0.2s ease, background 0.3s ease;
     }
 
     .profile-card {
       padding: 18px;
-    }
-
-    .profile-photo {
-      border-radius: 22px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      aspect-ratio: 4 / 5;
-      background: rgba(255, 255, 255, 0.04);
-    }
-
-    .profile-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
     }
 
     .profile-meta {
@@ -346,7 +389,7 @@
 
     .side-title {
       margin: 0 0 12px;
-      color: white;
+      color: var(--text);
       font-size: 15px;
       font-weight: 800;
       letter-spacing: -0.02em;
@@ -387,7 +430,7 @@
       font-size: clamp(28px, 4vw, 38px);
       line-height: 1.1;
       letter-spacing: -0.05em;
-      color: white;
+      color: var(--text);
     }
 
     .section-sub {
@@ -425,13 +468,13 @@
     .value-item {
       padding: 16px 18px;
       border-radius: 18px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--card);
+      border: 1px solid var(--line);
     }
 
     .value-item strong {
       display: block;
-      color: white;
+      color: var(--text);
       margin-bottom: 6px;
       font-size: 16px;
       letter-spacing: -0.02em;
@@ -462,14 +505,14 @@
 
     .timeline-top h3 {
       margin: 0;
-      color: white;
+      color: var(--text);
       font-size: 24px;
       letter-spacing: -0.04em;
     }
 
     .role {
       margin-top: 6px;
-      color: #c2d3ea;
+      color: var(--subtle);
       font-size: 15px;
       font-weight: 700;
     }
@@ -477,9 +520,9 @@
     .date {
       padding: 10px 14px;
       border-radius: 999px;
-      background: rgba(85, 194, 255, 0.1);
-      border: 1px solid rgba(85, 194, 255, 0.18);
-      color: #c5eeff;
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--primary);
       font-size: 13px;
       font-weight: 800;
       white-space: nowrap;
@@ -525,9 +568,9 @@
       gap: 8px;
       padding: 8px 12px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #d5e4fa;
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--text);
       font-size: 12px;
       font-weight: 800;
       margin-bottom: 14px;
@@ -535,7 +578,7 @@
 
     .project-card h3 {
       margin: 0 0 10px;
-      color: white;
+      color: var(--text);
       font-size: 24px;
       line-height: 1.2;
       letter-spacing: -0.04em;
@@ -550,9 +593,9 @@
     .project-highlight {
       padding: 14px 16px;
       border-radius: 16px;
-      background: rgba(85, 194, 255, 0.08);
-      border: 1px solid rgba(85, 194, 255, 0.12);
-      color: #d8f3ff;
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--primary);
       font-size: 14px;
       font-weight: 700;
       margin-bottom: 14px;
@@ -574,7 +617,7 @@
     .skill-card h3,
     .edu-card h3 {
       margin: 0 0 12px;
-      color: white;
+      color: var(--text);
       font-size: 20px;
       letter-spacing: -0.03em;
     }
@@ -588,9 +631,9 @@
     .chip {
       padding: 9px 12px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #dae7fa;
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--text);
       font-size: 14px;
       font-weight: 700;
     }
